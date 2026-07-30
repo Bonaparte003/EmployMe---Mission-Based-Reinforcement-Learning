@@ -1,0 +1,21 @@
+{
+  "mean_reward": 42.05772262616844,
+  "reward_std": 9.666564603306526,
+  "employment_rate": 0.0,
+  "business_rate": 0.006666666666666667,
+  "dropout_rate": 0.3533333333333334,
+  "retention_rate": 0.0,
+  "average_remaining_budget": 2.2,
+  "average_episode_length": 39.266666666666666,
+  "resource_efficiency": 0.022000000000000002,
+  "combined_score": 0.3153676812624614,
+  "config": {
+    "id": "a2c_02",
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "n_steps": 5,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "gae_lambda": 1.0
+  }
+}

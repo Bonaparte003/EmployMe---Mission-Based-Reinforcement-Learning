@@ -1,0 +1,81 @@
+experiments:
+  - id: ppo_01
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_02
+    learning_rate: 0.0001
+    gamma: 0.99
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_03
+    learning_rate: 0.0005
+    gamma: 0.99
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_04
+    learning_rate: 0.0003
+    gamma: 0.95
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_05
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_06
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 512
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_07
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 1024
+    batch_size: 128
+    n_epochs: 10
+    clip_range: 0.20
+    ent_coef: 0.01
+  - id: ppo_08
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 20
+    clip_range: 0.10
+    ent_coef: 0.01
+  - id: ppo_09
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 10
+    clip_range: 0.30
+    ent_coef: 0.02
+  - id: ppo_10
+    learning_rate: 0.0002
+    gamma: 0.97
+    n_steps: 1024
+    batch_size: 64
+    n_epochs: 8
+    clip_range: 0.20
+    ent_coef: 0.005

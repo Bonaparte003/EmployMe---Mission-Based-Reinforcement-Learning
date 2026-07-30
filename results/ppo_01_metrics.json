@@ -1,0 +1,22 @@
+{
+  "mean_reward": 105.29564835717325,
+  "reward_std": 52.92041456874429,
+  "employment_rate": 0.29333333333333333,
+  "business_rate": 0.0,
+  "dropout_rate": 0.17333333333333337,
+  "retention_rate": 0.6034491003725364,
+  "average_remaining_budget": 16.133333333333333,
+  "average_episode_length": 39.833333333333336,
+  "resource_efficiency": 0.16133333333333333,
+  "combined_score": 0.5744115767039203,
+  "config": {
+    "id": "ppo_01",
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "n_steps": 1024,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "clip_range": 0.2,
+    "ent_coef": 0.01
+  }
+}

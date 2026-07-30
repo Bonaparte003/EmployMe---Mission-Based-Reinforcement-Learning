@@ -1,0 +1,19 @@
+{
+  "mean_reward": 111.09401299126617,
+  "reward_std": 55.5429191837273,
+  "employment_rate": 0.3,
+  "business_rate": 0.38,
+  "dropout_rate": 0.12666666666666668,
+  "retention_rate": 0.6048508387243298,
+  "average_remaining_budget": 18.033333333333335,
+  "average_episode_length": 36.86666666666667,
+  "resource_efficiency": 0.18033333333333335,
+  "combined_score": 0.638835083872433,
+  "config": {
+    "id": "reinforce_04",
+    "learning_rate": 0.001,
+    "gamma": 0.95,
+    "hidden_size": 128,
+    "episodes": 3000
+  }
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EmployMe</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+
+      <!-- Full-screen 3-D stage -->
+      <section class="stage-wrap" aria-label="Programme board">
+        <canvas id="scene"></canvas>
+        <div class="controls-hint" id="controls-hint">
+          <div class="hint-row"><kbd>Scroll</kbd> Zoom in / out</div>
+          <div class="hint-row"><kbd>Drag</kbd> Orbit</div>
+          <div class="hint-row"><kbd>Shift+Drag</kbd> Pan</div>
+          <div class="hint-row"><kbd>Click building</kbd> Focus</div>
+          <div class="hint-row"><kbd>Double-click</kbd> Reset view</div>
+        </div>
+      </section>
+
+      <!-- ── Bare top bar (no card background) ── -->
+      <header class="topbar">
+        <div class="brand">
+          <strong>EmployMe</strong>
+          <span class="dot">·</span>
+        </div>
+
+        <!-- centre: agent focus + meters (pill only, no card) -->
+        <div class="agent-hud" id="agent-hud">
+          <div class="agent-hud-focus">
+            <span class="hud-dot" id="hud-dot"></span>
+            <span id="hud-focus">Candidate —</span>
+          </div>
+          <div class="agent-hud-stats" id="agent-hud-stats">
+            <div class="hud-metric-row" data-meter="skill">
+              <span class="hud-metric-label">Skill</span>
+              <div class="hud-meter"><div class="hud-meter-fill" id="hud-skill-fill"></div></div>
+              <b class="hud-metric-value" id="hud-skill">0%</b>
+            </div>
+            <div class="hud-metric-row" data-meter="motivation">
+              <span class="hud-metric-label">Motiv.</span>
+              <div class="hud-meter"><div class="hud-meter-fill" id="hud-motivation-fill"></div></div>
+              <b class="hud-metric-value" id="hud-motivation">0%</b>
+            </div>
+            <div class="hud-metric-row" data-meter="readiness">
+              <span class="hud-metric-label">Ready</span>
+              <div class="hud-meter"><div class="hud-meter-fill" id="hud-readiness-fill"></div></div>
+              <b class="hud-metric-value" id="hud-readiness">0%</b>
+            </div>
+            <div class="hud-metric-row" data-meter="dropout">
+              <span class="hud-metric-label">Risk</span>
+              <div class="hud-meter"><div class="hud-meter-fill" id="hud-dropout-fill"></div></div>
+              <b class="hud-metric-value" id="hud-dropout">0%</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-pill" id="week-pill">Week — / —</div>
+      </header>
+
+      <!-- ── Single solid-white sidebar (right) ── -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sb-label">THIS WEEK</div>
+          <button class="help-btn" id="help-btn" type="button" aria-label="Movement configurations help">
+            ?
+          </button>
+        </div>
+
+        <!-- Decision rows (icon + label on left, value on right) -->
+        <section class="sb-section sb-week">
+          <div class="week-row">
+            <div class="week-left">
+              <div class="week-icon" aria-hidden="true">
+                <!-- user -->
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21a8 8 0 0 0-16 0"></path>
+                  <circle cx="12" cy="8" r="4"></circle>
+                </svg>
+              </div>
+              <div class="week-key">Who</div>
+            </div>
+            <div class="week-right green" id="who">—</div>
+          </div>
+
+          <div class="week-row">
+            <div class="week-left">
+              <div class="week-icon" aria-hidden="true">
+                <!-- target -->
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M22 12h-2"></path>
+                  <path d="M12 22v-2"></path>
+                  <path d="M2 12h2"></path>
+                </svg>
+              </div>
+              <div class="week-key">Action</div>
+            </div>
+            <div class="week-right orange" id="what">—</div>
+          </div>
+
+          <div class="week-row">
+            <div class="week-left">
+              <div class="week-icon" aria-hidden="true">
+                <!-- lightbulb -->
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M8 14a6 6 0 1 1 8 0c-.9.9-1.5 2-1.5 3H9.5c0-1-.6-2.1-1.5-3Z"></path>
+                </svg>
+              </div>
+              <div class="week-key">Why</div>
+            </div>
+            <div class="week-right" id="why">—</div>
+          </div>
+        </section>
+
+        <div class="sb-divider"></div>
+
+        <!-- Focus profile bars -->
+        <section class="sb-section">
+          <div class="sb-label" id="focus-title">FOCUS PROFILE</div>
+          <div id="bars" class="sb-bars"></div>
+        </section>
+
+        <div class="sb-divider"></div>
+
+        <!-- Programme KPIs -->
+        <section class="sb-section sb-kpi-grid" id="kpis"></section>
+
+        <div class="sb-divider"></div>
+
+        <!-- Market & slots -->
+        <section class="sb-section sb-market">
+          <div class="sb-label">MARKET DEMAND</div>
+          <div class="market-grid">
+            <canvas id="sparkline" width="240" height="44"></canvas>
+            <div class="slots-list">
+              <div class="slot-row">
+                <div class="slot-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 6 12 1 2 6l10 5 10-5Z"></path>
+                    <path d="M6 8v8l6 3 6-3V8"></path>
+                  </svg>
+                </div>
+                <div class="slot-text">
+                  <div class="slot-key">Training slots</div>
+                </div>
+                <div class="slot-val" id="training-slots-val">—</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="slot-text">
+                  <div class="slot-key">Coaching slots</div>
+                </div>
+                <div class="slot-val" id="coaching-slots-val">—</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="sb-divider"></div>
+        <!-- Reward + last action + replay -->
+        <section class="sb-section sb-bottom">
+          <div class="bottom-grid">
+            <div class="bottom-left">
+              <div class="bottom-key">REWARD</div>
+              <div class="bottom-reward" id="reward">+0.00</div>
+            </div>
+            <div class="bottom-right">
+              <div class="bottom-key">LAST ACTION</div>
+              <div class="bottom-action" id="action">—</div>
+            </div>
+          </div>
+
+          <button class="replay-btn" id="replay-btn" type="button" disabled>
+            <span class="replay-arrow" aria-hidden="true">↻</span>
+            Replay
+          </button>
+
+          <div class="status-chip" id="status-chip">Connecting…</div>
+        </section>
+
+      </aside>
+
+      <!-- Movement help modal -->
+      <div class="help-modal" id="help-modal" aria-hidden="true">
+        <div class="help-modal-card" role="dialog" aria-modal="true" aria-label="Movement configurations">
+          <div class="help-modal-top">
+            <div class="help-title">Movement configurations</div>
+            <button class="help-close-btn" id="help-close-btn" type="button" aria-label="Close help">×</button>
+          </div>
+          <div class="help-modal-body">
+            <div class="help-line"><kbd>Scroll</kbd> Zoom in / out</div>
+            <div class="help-line"><kbd>Drag</kbd> Orbit</div>
+            <div class="help-line"><kbd>Shift+Drag</kbd> Pan</div>
+            <div class="help-line"><kbd>Click building</kbd> Focus</div>
+            <div class="help-line"><kbd>Double-click</kbd> Reset view</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/vendor/three/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>

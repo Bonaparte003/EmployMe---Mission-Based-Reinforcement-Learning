@@ -1,0 +1,71 @@
+experiments:
+  - id: a2c_01
+    learning_rate: 0.0007
+    gamma: 0.99
+    n_steps: 5
+    ent_coef: 0.01
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_02
+    learning_rate: 0.0003
+    gamma: 0.99
+    n_steps: 5
+    ent_coef: 0.01
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_03
+    learning_rate: 0.001
+    gamma: 0.99
+    n_steps: 5
+    ent_coef: 0.01
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_04
+    learning_rate: 0.0007
+    gamma: 0.95
+    n_steps: 5
+    ent_coef: 0.01
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_05
+    learning_rate: 0.0007
+    gamma: 0.99
+    n_steps: 10
+    ent_coef: 0.01
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_06
+    learning_rate: 0.0007
+    gamma: 0.99
+    n_steps: 20
+    ent_coef: 0.01
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_07
+    learning_rate: 0.0007
+    gamma: 0.99
+    n_steps: 5
+    ent_coef: 0.02
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_08
+    learning_rate: 0.0007
+    gamma: 0.99
+    n_steps: 5
+    ent_coef: 0.005
+    vf_coef: 0.5
+    gae_lambda: 1.0
+  - id: a2c_09
+    learning_rate: 0.0007
+    gamma: 0.99
+    n_steps: 5
+    ent_coef: 0.01
+    vf_coef: 0.25
+    gae_lambda: 0.95
+  - id: a2c_10
+    learning_rate: 0.0005
+    gamma: 0.97
+    n_steps: 8
+    ent_coef: 0.015
+    vf_coef: 0.75
+    gae_lambda: 0.9

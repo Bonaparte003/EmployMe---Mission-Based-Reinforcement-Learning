@@ -1,0 +1,21 @@
+{
+  "mean_reward": 18.290559999697603,
+  "reward_std": 13.526163364649964,
+  "employment_rate": 0.013333333333333334,
+  "business_rate": 0.06666666666666667,
+  "dropout_rate": 0.3399999999999999,
+  "retention_rate": 0.01875,
+  "average_remaining_budget": 35.6,
+  "average_episode_length": 39.96666666666667,
+  "resource_efficiency": 0.35600000000000004,
+  "combined_score": 0.3060168133328041,
+  "config": {
+    "id": "dqn_04",
+    "learning_rate": 0.0001,
+    "gamma": 0.95,
+    "buffer_size": 50000,
+    "batch_size": 64,
+    "exploration_fraction": 0.2,
+    "target_update_interval": 1000
+  }
+}

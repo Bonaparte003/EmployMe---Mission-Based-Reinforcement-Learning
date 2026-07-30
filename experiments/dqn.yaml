@@ -1,0 +1,71 @@
+experiments:
+  - id: dqn_01
+    learning_rate: 0.0001
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.20
+    target_update_interval: 1000
+  - id: dqn_02
+    learning_rate: 0.0005
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.20
+    target_update_interval: 1000
+  - id: dqn_03
+    learning_rate: 0.00005
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.20
+    target_update_interval: 1000
+  - id: dqn_04
+    learning_rate: 0.0001
+    gamma: 0.95
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.20
+    target_update_interval: 1000
+  - id: dqn_05
+    learning_rate: 0.0001
+    gamma: 0.99
+    buffer_size: 100000
+    batch_size: 64
+    exploration_fraction: 0.20
+    target_update_interval: 1000
+  - id: dqn_06
+    learning_rate: 0.0001
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 128
+    exploration_fraction: 0.20
+    target_update_interval: 1000
+  - id: dqn_07
+    learning_rate: 0.0001
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.35
+    target_update_interval: 1000
+  - id: dqn_08
+    learning_rate: 0.0001
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.10
+    target_update_interval: 1000
+  - id: dqn_09
+    learning_rate: 0.0001
+    gamma: 0.99
+    buffer_size: 50000
+    batch_size: 64
+    exploration_fraction: 0.20
+    target_update_interval: 500
+  - id: dqn_10
+    learning_rate: 0.0003
+    gamma: 0.97
+    buffer_size: 75000
+    batch_size: 32
+    exploration_fraction: 0.25
+    target_update_interval: 2000

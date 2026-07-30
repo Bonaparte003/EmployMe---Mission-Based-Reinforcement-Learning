@@ -1,0 +1,50 @@
+{
+  "dqn": {
+    "mean_reward": 54.46070201888994,
+    "reward_std": 12.693644994682355,
+    "employment_rate": 0.0,
+    "business_rate": 0.10800000000000001,
+    "dropout_rate": 0.3559999999999999,
+    "retention_rate": 0.0,
+    "average_remaining_budget": 15.4,
+    "average_episode_length": 39.92,
+    "resource_efficiency": 0.154,
+    "combined_score": 0.3586062285330574
+  },
+  "ppo": {
+    "mean_reward": 107.3920857977992,
+    "reward_std": 52.74070885192256,
+    "employment_rate": 0.44400000000000006,
+    "business_rate": 0.008,
+    "dropout_rate": 0.136,
+    "retention_rate": 0.6181503892944797,
+    "average_remaining_budget": 16.94,
+    "average_episode_length": 38.52,
+    "resource_efficiency": 0.16940000000000002,
+    "combined_score": 0.6188850389294479
+  },
+  "a2c": {
+    "mean_reward": 89.08848378963387,
+    "reward_std": 56.53509361279691,
+    "employment_rate": 0.336,
+    "business_rate": 0.16799999999999998,
+    "dropout_rate": 0.21200000000000002,
+    "retention_rate": 0.4388439134646769,
+    "average_remaining_budget": 18.86,
+    "average_episode_length": 38.86,
+    "resource_efficiency": 0.1886,
+    "combined_score": 0.5722192379783271
+  },
+  "reinforce": {
+    "mean_reward": 100.5519027829156,
+    "reward_std": 53.62419998619937,
+    "employment_rate": 0.30400000000000005,
+    "business_rate": 0.4279999999999999,
+    "dropout_rate": 0.05200000000000001,
+    "retention_rate": 0.56111082919393,
+    "average_remaining_budget": 19.3,
+    "average_episode_length": 35.08,
+    "resource_efficiency": 0.193,
+    "combined_score": 0.650761082919393
+  }
+}

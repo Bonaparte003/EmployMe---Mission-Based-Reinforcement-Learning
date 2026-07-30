@@ -1,0 +1,30 @@
+{
+  "dqn": {
+    "normal": 54.08353875793662,
+    "downturn": 53.56513218962024,
+    "limited_budget": 41.937281817667355,
+    "low_motivation": 32.739754937008755,
+    "entrepreneurship": 56.6964373852996
+  },
+  "ppo": {
+    "normal": 99.36259808565977,
+    "downturn": 85.70716402380657,
+    "limited_budget": 57.24724301702395,
+    "low_motivation": 94.32617935893447,
+    "entrepreneurship": 87.49119727357422
+  },
+  "a2c": {
+    "normal": 81.82922276148001,
+    "downturn": 73.31209124794249,
+    "limited_budget": 49.98415317390772,
+    "low_motivation": 57.85387901543076,
+    "entrepreneurship": 80.68162627538955
+  },
+  "reinforce": {
+    "normal": 104.24188725935724,
+    "downturn": 96.16033557944603,
+    "limited_budget": 73.78148272245026,
+    "low_motivation": 84.22266590821027,
+    "entrepreneurship": 106.81776644383187
+  }
+}
